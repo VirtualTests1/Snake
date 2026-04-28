@@ -1,3 +1,6 @@
+import warnings
+warnings.filterwarnings("ignore", category=DeprecationWarning, message=".*pkg_resources.*")
+
 import pygame, sys, random
 from pygame.math import Vector2
 
@@ -237,9 +240,11 @@ class MAIN:
         if self.game_over or self.paused:
             return
             
-        self.snake.move_snake()
-        self.check_collision()
-        self.check_fail()
+        if self.snake.direction != Vector2(0, 0):
+            self.snake.move_snake()
+            self.check_collision()
+            self.check_fail()
+        
         self.update_powerups()
         self.update_score_effects()
         
