@@ -454,10 +454,17 @@ class MAIN:
         pygame.draw.rect(screen, (56, 74, 12), bg_rect, 2)
 
     def draw_lives(self):
-        hearts = '?' * self.lives
-        lives_surface = game_font.render(hearts, True, (255, 0, 0))
+        lives_text = f'Lives: {self.lives}'
+        lives_surface = game_font.render(lives_text, True, (255, 0, 0))
         lives_rect = lives_surface.get_rect(topleft=(10, 10))
         screen.blit(lives_surface, lives_rect)
+        
+        for i in range(self.lives):
+            heart_x = 10 + i * 25
+            heart_y = 45
+            pygame.draw.circle(screen, (255, 0, 0), (heart_x, heart_y), 8)
+            pygame.draw.circle(screen, (200, 0, 0), (heart_x - 5, heart_y - 3), 5)
+            pygame.draw.circle(screen, (200, 0, 0), (heart_x + 5, heart_y - 3), 5)
 
     def draw_level(self):
         level_text = f'Level {self.level} ({self.apples_eaten}/{self.level_apple_goal.get(self.level, 10)})'
@@ -473,7 +480,7 @@ class MAIN:
                 'invincible': 'INVINCIBLE',
                 'ghost': 'GHOST'
             }
-            time_left = self.powerup_effect_timer // 60 + 1
+            time_left = (self.powerup_effect_timer + 59) // 60
             text = f'{powerup_names[self.active_powerup]}: {time_left}s'
             text_surface = game_font.render(text, True, (255, 215, 0))
             text_rect = text_surface.get_rect(midtop=(cell_size * cell_number // 2, 10))
